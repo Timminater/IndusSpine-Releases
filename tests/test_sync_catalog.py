@@ -98,6 +98,29 @@ class CatalogTests(unittest.TestCase):
         self.run_sync(release())
         self.assertEqual(len(self.read_catalog()["releases"][1]["downloads"]), 1)
 
+    def test_verified_revision_qualifies_urls_and_ignores_staged_or_retired_assets(self):
+        revision = "a" * 40
+        prefix = "r-" + revision[:16] + "-"
+        names = ("IndusSpine-0.3.7-Setup.exe", "SHA256SUMS", "signed-index.json")
+        historical = [asset(name) for name in names]
+        active = [asset(prefix + name, sha="b" * 64) for name in names]
+        staged = [asset("r-" + "c" * 16 + "-" + name) for name in names]
+        self.run_sync(release(assets=historical + active + staged))
+        old = self.read_catalog()["releases"][1]["downloads"]
+        self.assertEqual([row["asset"] for row in old], list(names))
+        notes = f"<!-- indusspine-source: {revision} -->\n<!-- indusspine-asset-prefix: {prefix} -->"
+        self.run_sync(release(assets=historical + active + staged, body=notes))
+        current = self.read_catalog()["releases"][1]["downloads"]
+        self.assertEqual([row["asset"] for row in current], [prefix + name for name in names])
+        self.assertEqual([row["id"] for row in current], [row["id"] for row in old])
+        self.assertEqual([row["kind"] for row in current], ["installer", "checksums", "archive"])
+        self.assertEqual(current[0]["label"], old[0]["label"])
+        self.assertEqual(current[0]["sha256"], "b" * 64)
+        with self.assertRaisesRegex(sync.CatalogError, "missing verified release metadata"):
+            self.run_sync(release(assets=historical + active[:-1], body=notes))
+        with self.assertRaisesRegex(sync.CatalogError, "does not match the source revision"):
+            self.run_sync(release(assets=historical + active, body=notes.replace(revision, "c" * 40)))
+
     def test_edited_notes_update_only_auto_managed_versions(self):
         self.run_sync(release(body="Before"))
         self.run_sync(release(body="After"))

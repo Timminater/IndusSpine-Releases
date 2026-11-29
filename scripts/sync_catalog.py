@@ -24,6 +24,9 @@ STATE_PATH = Path(".github/catalog-sync-state.json")
 MARKER = "<!-- indusspine-catalog-generated-v1 -->"
 SEMVER = re.compile(r"^(0|[1-9][0-9]*)\.(0|[1-9][0-9]*)\.(0|[1-9][0-9]*)(?:-([0-9A-Za-z-]+(?:\.[0-9A-Za-z-]+)*))?$")
 ASSET_NAME = re.compile(r"^[A-Za-z0-9][A-Za-z0-9._-]{0,199}$")
+REVISION_NAME = re.compile(r"^r-[0-9a-f]{16}-")
+SOURCE_MARKER = re.compile(r"<!-- indusspine-source: ([0-9a-f]{40}) -->")
+ASSET_MARKER = re.compile(r"<!-- indusspine-asset-prefix: (r-[0-9a-f]{16}-) -->")
 DIGEST = re.compile(r"^sha256:([a-fA-F0-9]{64})$")
 LABELS = {
     "docker": ("Downloadpakket Docker", "Docker download kit"),
@@ -125,11 +128,27 @@ def asset_kind(name: str) -> str | None:
     return None
 
 
-def classify(asset: dict[str, Any], tag: str) -> dict[str, Any] | None:
+def active_asset_prefix(release: dict[str, Any]) -> str:
+    body = release.get("body") or ""
+    if not isinstance(body, str):
+        raise CatalogError("Invalid release notes")
+    lines = body.splitlines()
+    declarations = [line for line in lines if line.startswith("<!-- indusspine-asset-prefix:")]
+    if not declarations:
+        return ""
+    sources = [match[1] for line in lines if (match := SOURCE_MARKER.fullmatch(line))]
+    prefix = ASSET_MARKER.fullmatch(declarations[0])
+    if len(declarations) != 1 or len(sources) != 1 or prefix is None or prefix[1] != f"r-{sources[0][:16]}-":
+        raise CatalogError("Active release asset prefix does not match the source revision")
+    return prefix[1]
+
+
+def classify(asset: dict[str, Any], tag: str, *, prefix: str = "") -> dict[str, Any] | None:
     name = asset.get("name")
     if not isinstance(name, str) or not ASSET_NAME.fullmatch(name):
         return None
-    kind = asset_kind(name)
+    display_name = name.removeprefix(prefix)
+    kind = asset_kind(display_name)
     sha = digest(asset)
     if kind is None or sha is None:
         return None
@@ -137,7 +156,7 @@ def classify(asset: dict[str, Any], tag: str) -> dict[str, Any] | None:
         raise CatalogError(f"Unexpected download URL for {tag}/{name}")
     if asset.get("state") != "uploaded" or type(asset.get("size")) is not int or not 0 < asset["size"] <= 10_737_418_240:
         raise CatalogError(f"Asset is not ready: {tag}/{name}")
-    lowered = name.lower()
+    lowered = display_name.lower()
     platform = "all"
     if kind != "checksums":
         if lowered.endswith((".exe", ".msi", ".msix")) or re.search(r"(?:^|[-_.])(?:windows|win32|win64)(?:[-_.]|$)", lowered):
@@ -153,9 +172,9 @@ def classify(asset: dict[str, Any], tag: str) -> dict[str, Any] | None:
         elif re.search(r"(?:^|[-_.])(?:arm64|aarch64)(?:[-_.]|$)", lowered):
             architecture = "arm64"
     slug = re.sub(r"[^a-z0-9]+", "-", lowered).strip("-")[:80].rstrip("-")
-    identifier = f"{slug}-{hashlib.sha256(name.encode()).hexdigest()[:8]}"
+    identifier = f"{slug}-{hashlib.sha256(display_name.encode()).hexdigest()[:8]}"
     return {"id": identifier, "kind": kind, "platform": platform, "architecture": architecture,
-            "label": {locale: f"{prefix}: {name}"[:150] for locale, prefix in zip(("nl", "en"), LABELS[kind])},
+            "label": {locale: f"{label}: {display_name}"[:150] for locale, label in zip(("nl", "en"), LABELS[kind])},
             "asset": name, "sha256": sha}
 
 
@@ -257,13 +276,19 @@ def plan(root: Path, releases: list[dict[str, Any]]) -> tuple[dict[str, Any], di
                 if current is not None and digest(current) not in {None, entry["sha256"]}:
                     raise CatalogError(f"Reviewed asset digest changed: {value}/{entry['asset']}")
         else:
+            prefix = active_asset_prefix(release)
             entries = []
             for asset in release["assets"]:
-                entry = classify(asset, release["tag_name"])
+                name = asset["name"]
+                if (prefix and not name.startswith(prefix)) or (not prefix and REVISION_NAME.match(name)):
+                    continue
+                entry = classify(asset, release["tag_name"], prefix=prefix)
                 if entry is not None:
                     entries.append(entry)
                 else:
                     warnings.append(f"Unlisted or digest-less asset: {release['tag_name']!r}/{asset['name']!r}")
+            if prefix and not {prefix + "SHA256SUMS", prefix + "signed-index.json"} <= {entry["asset"] for entry in entries}:
+                raise CatalogError(f"The active revision is missing verified release metadata: {value}")
             if len(entries) > 50:
                 raise CatalogError(f"More than 50 website downloads: {value}")
             record = {"version": value, "tag": release["tag_name"], "published_at": release["published_at"],
