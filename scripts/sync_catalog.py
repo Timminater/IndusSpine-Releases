@@ -27,6 +27,7 @@ ASSET_NAME = re.compile(r"^[A-Za-z0-9][A-Za-z0-9._-]{0,199}$")
 REVISION_NAME = re.compile(r"^r-[0-9a-f]{16}-")
 SOURCE_MARKER = re.compile(r"<!-- indusspine-source: ([0-9a-f]{40}) -->")
 ASSET_MARKER = re.compile(r"<!-- indusspine-asset-prefix: (r-[0-9a-f]{16}-) -->")
+ROLLBACK_METADATA = re.compile(r"^IndusSpine-[0-9.]+-windows-x64-[0-9a-f]{64}\.json$")
 DIGEST = re.compile(r"^sha256:([a-fA-F0-9]{64})$")
 LABELS = {
     "docker": ("Downloadpakket Docker", "Docker download kit"),
@@ -280,6 +281,8 @@ def plan(root: Path, releases: list[dict[str, Any]]) -> tuple[dict[str, Any], di
             entries = []
             for asset in release["assets"]:
                 name = asset["name"]
+                if ROLLBACK_METADATA.fullmatch(name):
+                    continue
                 if (prefix and not name.startswith(prefix)) or (not prefix and REVISION_NAME.match(name)):
                     continue
                 entry = classify(asset, release["tag_name"], prefix=prefix)
