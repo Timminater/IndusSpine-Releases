@@ -1,4 +1,6 @@
 {
   "schema": "indusspine-catalog-automation-v1",
-  "managed_versions": []
+  "managed_versions": [
+    "1.0.0"
+  ]
 }
