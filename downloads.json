@@ -1,7 +1,7 @@
 {
   "schema": "indusspine-downloads-v1",
   "repository": "Timminater/IndusSpine-Releases",
-  "latest": "1.3.2",
+  "latest": "1.4.0",
   "releases": [
     {
       "version": "1.0.0",
@@ -924,6 +924,198 @@
           },
           "asset": "signed-index.json",
           "sha256": "c0b10db43ea63a302d20d45802a01d3e4b2ba65577d5a0583a745cb02d2f60c9"
+        },
+        {
+          "id": "tcp-receive-0-1-8-indusdriver-9d0b0ddf",
+          "kind": "driver",
+          "platform": "all",
+          "architecture": "all",
+          "label": {
+            "nl": "Driverbundel: tcp_receive-0.1.8.indusdriver",
+            "en": "Driver bundle: tcp_receive-0.1.8.indusdriver"
+          },
+          "asset": "tcp_receive-0.1.8.indusdriver",
+          "sha256": "f2516a5cd31e14fdf42332ff37407dd836f6e5c7329365f4c5d10f5902760b75"
+        },
+        {
+          "id": "udp-receive-0-1-7-indusdriver-d2a1346c",
+          "kind": "driver",
+          "platform": "all",
+          "architecture": "all",
+          "label": {
+            "nl": "Driverbundel: udp_receive-0.1.7.indusdriver",
+            "en": "Driver bundle: udp_receive-0.1.7.indusdriver"
+          },
+          "asset": "udp_receive-0.1.7.indusdriver",
+          "sha256": "54662b4027f44163b040eedfe26698fa5fe88c38fc36b0989bf10eecfb47bc41"
+        }
+      ]
+    },
+    {
+      "version": "1.4.0",
+      "tag": "v1.4.0",
+      "published_at": "2026-12-23T23:01:53Z",
+      "channel": "stable",
+      "changelog": {
+        "nl": "changelogs/v1.4.0.nl.md",
+        "en": "changelogs/v1.4.0.en.md"
+      },
+      "downloads": [
+        {
+          "id": "indusspine-1-4-0-device-profile-kit-zip-a3e60560",
+          "kind": "archive",
+          "platform": "all",
+          "architecture": "all",
+          "label": {
+            "nl": "Downloadbestand: IndusSpine-1.4.0-Device-Profile-Kit.zip",
+            "en": "Download: IndusSpine-1.4.0-Device-Profile-Kit.zip"
+          },
+          "asset": "IndusSpine-1.4.0-Device-Profile-Kit.zip",
+          "sha256": "19f66ccc191d058187d8adefb4515a73a44094b7937491b9ef309178038e2ed7"
+        },
+        {
+          "id": "indusspine-1-4-0-driver-kit-zip-4ac7596f",
+          "kind": "archive",
+          "platform": "all",
+          "architecture": "all",
+          "label": {
+            "nl": "Downloadbestand: IndusSpine-1.4.0-Driver-Kit.zip",
+            "en": "Download: IndusSpine-1.4.0-Driver-Kit.zip"
+          },
+          "asset": "IndusSpine-1.4.0-Driver-Kit.zip",
+          "sha256": "efd6d1dd1ffef007e0c8a9597b18f970ce3c96781485d5948a12a534776e76ff"
+        },
+        {
+          "id": "indusspine-1-4-0-windows-x64-portable-zip-9d150f7c",
+          "kind": "archive",
+          "platform": "windows",
+          "architecture": "amd64",
+          "label": {
+            "nl": "Downloadbestand: IndusSpine-1.4.0-windows-x64-portable.zip",
+            "en": "Download: IndusSpine-1.4.0-windows-x64-portable.zip"
+          },
+          "asset": "IndusSpine-1.4.0-windows-x64-portable.zip",
+          "sha256": "79daecb7269634004f574afbd76d448f7c5ecc2b107dbfa811cb003be8749367"
+        },
+        {
+          "id": "indusspine-1-4-0-windows-x64-exe-fb176911",
+          "kind": "installer",
+          "platform": "windows",
+          "architecture": "amd64",
+          "label": {
+            "nl": "Installatiebestand: IndusSpine-1.4.0-windows-x64.exe",
+            "en": "Installer: IndusSpine-1.4.0-windows-x64.exe"
+          },
+          "asset": "IndusSpine-1.4.0-windows-x64.exe",
+          "sha256": "51d220f8074e2493ec17c25088b81898c4e07a20327818e3d77e29af1006f0f3"
+        },
+        {
+          "id": "indusspine-1-4-0-windows-x64-json-46ff332b",
+          "kind": "archive",
+          "platform": "windows",
+          "architecture": "amd64",
+          "label": {
+            "nl": "Downloadbestand: IndusSpine-1.4.0-windows-x64.json",
+            "en": "Download: IndusSpine-1.4.0-windows-x64.json"
+          },
+          "asset": "IndusSpine-1.4.0-windows-x64.json",
+          "sha256": "e1c3f809ee6086d711bc197b8d4233e38e4748169e275e012779b1b97099c684"
+        },
+        {
+          "id": "indusspine-docker-compose-tar-gz-fb47e865",
+          "kind": "docker",
+          "platform": "all",
+          "architecture": "all",
+          "label": {
+            "nl": "Downloadpakket Docker: IndusSpine-Docker-Compose.tar.gz",
+            "en": "Docker download kit: IndusSpine-Docker-Compose.tar.gz"
+          },
+          "asset": "IndusSpine-Docker-Compose.tar.gz",
+          "sha256": "fa27cba0931077e8bc1ff58af58ace6fc0d2826ec995dcf639313af9c8e1a446"
+        },
+        {
+          "id": "indusspine-image-json-8886f1f9",
+          "kind": "archive",
+          "platform": "all",
+          "architecture": "all",
+          "label": {
+            "nl": "Downloadbestand: indusspine-image.json",
+            "en": "Download: indusspine-image.json"
+          },
+          "asset": "indusspine-image.json",
+          "sha256": "de8e8f79ff2d2356a7ff008c6cfe06f546c7f862e344e492b0a4d78184733e62"
+        },
+        {
+          "id": "indusspine-linux-x64-tar-gz-c339e336",
+          "kind": "archive",
+          "platform": "linux",
+          "architecture": "amd64",
+          "label": {
+            "nl": "Downloadbestand: IndusSpine-Linux-x64.tar.gz",
+            "en": "Download: IndusSpine-Linux-x64.tar.gz"
+          },
+          "asset": "IndusSpine-Linux-x64.tar.gz",
+          "sha256": "01e410b8c66a89ac2ebcbd46956b3d79bb62bae4d1ade04b020b47c94e2d66f3"
+        },
+        {
+          "id": "modbus-tcp-0-3-6-indusdriver-e8812174",
+          "kind": "driver",
+          "platform": "all",
+          "architecture": "all",
+          "label": {
+            "nl": "Driverbundel: modbus_tcp-0.3.6.indusdriver",
+            "en": "Driver bundle: modbus_tcp-0.3.6.indusdriver"
+          },
+          "asset": "modbus_tcp-0.3.6.indusdriver",
+          "sha256": "1623098cd7e732ab87c09cd71af06ccca77c08a1deb56e63c547611b34e57df4"
+        },
+        {
+          "id": "sha256sums-e6351d37",
+          "kind": "checksums",
+          "platform": "all",
+          "architecture": "all",
+          "label": {
+            "nl": "SHA-256-controlesommen: SHA256SUMS",
+            "en": "SHA-256 checksums: SHA256SUMS"
+          },
+          "asset": "SHA256SUMS",
+          "sha256": "2bb639a94b1543776ea31f3b743b405abe2d91b7a45f4f709f8d2fa99b7d45ae"
+        },
+        {
+          "id": "siemens-s7-classic-0-1-28-indusdriver-5dd75158",
+          "kind": "driver",
+          "platform": "all",
+          "architecture": "all",
+          "label": {
+            "nl": "Driverbundel: siemens_s7_classic-0.1.28.indusdriver",
+            "en": "Driver bundle: siemens_s7_classic-0.1.28.indusdriver"
+          },
+          "asset": "siemens_s7_classic-0.1.28.indusdriver",
+          "sha256": "9f88645b985266117e7acb1ebc24fdd03495670396f7ed0033ad25e8943aa804"
+        },
+        {
+          "id": "siemens-s7-enhanced-0-1-28-indusdriver-36583225",
+          "kind": "driver",
+          "platform": "all",
+          "architecture": "all",
+          "label": {
+            "nl": "Driverbundel: siemens_s7_enhanced-0.1.28.indusdriver",
+            "en": "Driver bundle: siemens_s7_enhanced-0.1.28.indusdriver"
+          },
+          "asset": "siemens_s7_enhanced-0.1.28.indusdriver",
+          "sha256": "a65e0fb14db7ddb5d95ee382dd97fb0c8847d92f6498c8cefe7184cb89d27f74"
+        },
+        {
+          "id": "signed-index-json-c8f4850e",
+          "kind": "archive",
+          "platform": "all",
+          "architecture": "all",
+          "label": {
+            "nl": "Downloadbestand: signed-index.json",
+            "en": "Download: signed-index.json"
+          },
+          "asset": "signed-index.json",
+          "sha256": "9c9bf87a80c8589abd75b4f989af9f68a8366e5768226af92c3a650c51d45c00"
         },
         {
           "id": "tcp-receive-0-1-8-indusdriver-9d0b0ddf",
